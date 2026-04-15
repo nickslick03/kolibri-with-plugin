@@ -15,13 +15,13 @@ jobs:
     name: Upload to Github release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
       - name: Download ${{ inputs.filename }} artifact
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.filename }}
           path: dist
-      - uses: actions/github-script@v8
+      - uses: actions/github-script@v9
         with:
           script: |
             const utils = require('./.github/githubUtils.js')
